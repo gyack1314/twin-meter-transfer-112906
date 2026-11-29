@@ -1,0 +1,93 @@
+{
+  "limit": 4,
+  "out": [
+    {
+      "boot": 1,
+      "time": 0,
+      "total": 96
+    },
+    {
+      "boot": 1,
+      "time": 4,
+      "total": 99
+    },
+    {
+      "boot": 2,
+      "time": 4,
+      "total": 0
+    },
+    {
+      "boot": 2,
+      "time": 8,
+      "total": 7
+    }
+  ],
+  "in": [
+    {
+      "boot": 4,
+      "time": 0,
+      "total": 5
+    },
+    {
+      "boot": 4,
+      "time": 8,
+      "total": 13
+    }
+  ],
+  "hold": [
+    1,
+    3
+  ],
+  "nextNeeds": 3,
+  "events": [
+    [
+      "reset",
+      "out",
+      4
+    ],
+    [
+      "closeIn",
+      "J1"
+    ],
+    [
+      "receive",
+      "J1",
+      8,
+      "x"
+    ],
+    [
+      "startNext",
+      "J2"
+    ],
+    [
+      "receive",
+      "J1",
+      8,
+      "x"
+    ],
+    [
+      "reclaim",
+      "J1",
+      2
+    ],
+    [
+      "startNext",
+      "J2"
+    ]
+  ],
+  "control": {
+    "independentLine": {
+      "limit": 3,
+      "hold": [
+        0,
+        0
+      ]
+    },
+    "confirmedAfterReclaim": {
+      "remaining": [
+        0,
+        1
+      ]
+    }
+  }
+}
