@@ -6,7 +6,17 @@
   "engines": {
     "node": "22.x"
   },
+  "bin": {
+    "twin-delivery": "./bin/twin-delivery.mjs",
+    "delivery": "./delivery.mjs"
+  },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node delivery.mjs",
+    "demo": "node delivery.mjs inputs/case.json --format text",
+    "verify": "node verify.mjs",
+    "serve": "node src/server.mjs",
+    "inspect": "node inspect-inputs.mjs",
+    "synthetic": "node scripts/synthetic-demo.mjs"
   }
 }

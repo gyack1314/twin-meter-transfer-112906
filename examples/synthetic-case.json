@@ -1,0 +1,41 @@
+{
+  "name": "synthetic-multi-order-demo",
+  "description": "合成的多作业/多管线案例：跨换表区间归属、清回重核、新单申请闸门、无凭据拆段、伪造新单签收拒收。仅模拟水。",
+  "limit": 10,
+  "line": "L1",
+  "nextNeeds": 4,
+  "hold": [0, 0],
+  "out": [
+    { "boot": 1, "time": 0, "total": 1000 },
+    { "boot": 1, "time": 2, "total": 1004 },
+    { "boot": 2, "time": 2, "total": 0 },
+    { "boot": 2, "time": 5, "total": 3 },
+    { "boot": 2, "time": 9, "total": 9 }
+  ],
+  "in": [
+    { "boot": 7, "time": 0, "total": 500 },
+    { "boot": 7, "time": 5, "total": 505 },
+    { "boot": 7, "time": 9, "total": 512 }
+  ],
+  "lines": [
+    { "id": "L1", "label": "主管线", "limit": 10, "hold": [0, 0] },
+    { "id": "L2", "label": "备用管线", "limit": 5, "hold": [2, 4] }
+  ],
+  "orders": [
+    { "id": "J101", "line": "L1", "label": "合成交付一（窗口跨出端换表）", "window": { "start": 0, "end": 5 } },
+    { "id": "J103", "line": "L1", "label": "合成交付三（窗口边缘穿入采样区间且无起止读数）", "window": { "start": 5, "end": 7 } }
+  ],
+  "events": [
+    ["reset", "out", 2],
+    ["hold", "L1", [1, 3], 5],
+    ["open", "J101", 0],
+    ["closeIn", "J101", 5],
+    ["receive", "J101", 5, "r-101-a"],
+    ["startNext", "J200", "L1"],
+    ["receive", "J200", 4, "r-200-bogus"],
+    ["reclaim", "J101", 2],
+    ["startNext", "J201", "L1", 4],
+    ["closeIn", "J103", 7],
+    ["startNext", "J300", "L2", 4]
+  ]
+}
